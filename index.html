@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Snake 3D | Immersive Experience</title>
+    <meta name="description" content="A beautiful, interactive 3D Snake game with modern aesthetics and smooth gameplay.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div id="background-effects">
+            <div class="stars"></div>
+            <div class="glow-orb" id="orb-1"></div>
+            <div class="glow-orb" id="orb-2"></div>
+        </div>
+
+        <header class="ui-overlay" id="game-header">
+            <div class="score-container glass">
+                <span class="label">SCORE</span>
+                <span id="current-score">000</span>
+            </div>
+            <div class="high-score-container glass">
+                <span class="label">BEST</span>
+                <span id="high-score">000</span>
+            </div>
+            <button id="pause-btn" class="icon-btn glass">
+                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+        </header>
+
+        <main id="scene-container">
+            <div id="game-board-3d">
+                <div id="grid-base"></div>
+                <div id="snake-container"></div>
+                <div id="food-container"></div>
+            </div>
+        </main>
+
+        <div id="start-screen" class="overlay active">
+            <div class="modal glass">
+                <h1>SNAKE <span class="accent">3D</span></h1>
+                <p>Eat the fruits, grow longer, don't hit the walls!</p>
+                <div class="controls-guide">
+                    <div class="guide-item">
+                        <span class="key">WASD</span>
+                        <span class="key-label">Move</span>
+                    </div>
+                    <div class="guide-item">
+                        <span class="key">SPACE</span>
+                        <span class="key-label">Pause</span>
+                    </div>
+                </div>
+                <button id="start-btn" class="primary-btn">START GAME</button>
+                <div class="theme-toggle">
+                    <span>THEME</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-switch">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="overlay">
+            <div class="modal glass">
+                <h2 class="danger">GAME OVER</h2>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="label">SCORE</span>
+                        <span id="final-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">LENGTH</span>
+                        <span id="final-length">0</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="primary-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <footer class="ui-overlay mobile-only">
+            <div id="mobile-controls">
+                <div class="control-row">
+                    <button class="d-pad glass" id="move-up">↑</button>
+                </div>
+                <div class="control-row">
+                    <button class="d-pad glass" id="move-left">←</button>
+                    <button class="d-pad glass" id="move-down">↓</button>
+                    <button class="d-pad glass" id="move-right">→</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
